@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Training Slide Skipper",
+  "version": "1.0.0",
+  "description": "Automatically enables disabled navigation buttons and skips long training videos",
+  "author": "peecee1125",
+  "homepage_url": "https://github.com/peecee1125/training-slide-skipper",
+  "permissions": ["scripting", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
